@@ -2,10 +2,10 @@
   "schema": 1,
   "plugin": "codex-usage-reports",
   "channel": "stable",
-  "version": "0.7.4",
-  "sequence": 1791616103,
+  "version": "0.7.5",
+  "sequence": 1797064575,
   "bootstrap_sha256": "7ab41fff66cd06838b91daaae08f7fb2582609472b11bec2aff8e5055789a9fe",
-  "runtime_sha256": "37ec8e340b15a3851e18c5d998050e2f8017168c128560386db2b9ffd358abed",
-  "runtime_size": 370762,
-  "signature": "emGVUEs2u5/F/HBp6rcr5RewrZF8lKZYrsLtY1rm1eLGhSEsJKcRe3uRcsOub0BP3q8bxfHgqTfuHSuKegB44MnfXg/CT+QMu0X2L9WCF9nojHQQssIqYpE4fvzsAn4s71qJBIQiScbFWCM5RePY9lOOLCAi0hvKvZTlH7sGUMm7fGxEgxupxCZxBSekhueHN2cdFA+SaVIdiSWxbp5kULP/ng4vWtLsh+L+nEMXj4UqHh1ApFxd6w+Hj4Lve7mnJTcOEfGuZwluW37EvIVzaiA2QzPEOsECkVqr2W2nyrf/okg/jjajK1H8Dj+juC5Qk+deSVS20lTUReiB8+AYop6/ZBSL+Rd/lWPHgiq3c7ZVjdKFMcDPXOoKUz/1s3M18qR2KoeD64PgYJjV1rre0Zz0s7YE6SFdf36SX4DZD5k8RVWM/L9APvcufNiZVk9kLW7zD97lOI5VcTEDNs4xLDyHl9AhkX7R5mTAw5P7MECn9eqbcfvxTNHWTTv2vhBh"
+  "runtime_sha256": "2a549397da834ee4e1b3e8bd7910018864060e407cf88f894dd166d39af434e9",
+  "runtime_size": 372877,
+  "signature": "YUtj9H8V8r/BwZHnzaWg0jHTtyb5SaKQQUoZLqm0LgtuACVV65sq8h1nieqagVKelLkFXiu8Dnc3JunYR7q6CixXsvMrBfPlwNJIrTf8B6FKSmQRB+9BHn5rJvLAzGNz5JZnWCJsHMPVm/vobZx9TdhpxWJ0ebWAq/keaiUe7Yxo99bLRLpY+0xRqAkX0m4wK5oVjGcksMcOHlloKL5PuCKcZl4wJJMRjdLtxcyP4sjQ0zGTBU5p6ol0Eh11174R4MjZASvc9Sv07E80bRcnx37qrIoApG1rh2WfJKslvWrTVk+nq4ePh8gHFc2AMtGgvQe7ZHN3I7I3F7HjwVrwuqHAy2eky8wupzEKSrJvU1vqH3LJP8NZWIuDOL8hv8fkj98Gx3BJCCdRuuC+sNK4nZcFDZ73iOzozlPDHRwdnOv4P3wc8gqOSf+KOYCVh5vt5zoGXmXfs4sc3cRhqBvqhAximzxfwMjHwsm1MvDNAn8BziXXYoQAcOS5LtDFWueg"
 }

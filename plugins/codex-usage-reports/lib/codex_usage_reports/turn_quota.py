@@ -219,10 +219,17 @@ def observe(root: Path, key: str, *, home=None) -> dict:
             turn = index.execute("SELECT * FROM turns WHERE key=?", (key,)).fetchone()
             if turn is None or turn["state"] not in ("started", "short"):
                 return empty
+            tables = ["turns"]
+            if index.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='archived_turns'"
+            ).fetchone():
+                tables.append("archived_turns")
             previous_turn = index.execute(
-                "SELECT key,started FROM turns WHERE session_hash=? AND key<>? "
-                "AND started<=? ORDER BY started DESC,key DESC LIMIT 1",
-                (turn["session_hash"], key, turn["started"]),
+                " UNION ALL ".join(
+                    f"SELECT key,started FROM {table} WHERE session_hash=? AND key<>? "
+                    "AND started<=?" for table in tables
+                ) + " ORDER BY started DESC,key DESC LIMIT 1",
+                (turn["session_hash"], key, turn["started"]) * len(tables),
             ).fetchone()
         connection = _connect(root, create=True)
         connection.execute("BEGIN IMMEDIATE")

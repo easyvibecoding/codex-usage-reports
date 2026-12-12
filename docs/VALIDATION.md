@@ -452,3 +452,13 @@ Chromium browser. [Details](examples/README.md).
 - A compatible desktop visualization surface is required for inline cards. Saved Markdown and HTML are available independently.
 - No reporting API key is needed. Optional quota reads use the user's existing Codex account context and can be unavailable.
 - Existing Tasks can retain pinned hooks after a plugin update. Begin a new Task for the new installation.
+
+### 2026-12-12 — Automatic report index recovery
+
+Installed the local marketplace package with the Codex CLI in a fresh isolated
+Codex home. Invoked the installed signed UserPromptSubmit and Stop definitions
+with synthetic events and a 10,000-row timing database. Observed 1,000 archived
+rows, 9,001 active rows, a reported turn and JSON, HTML and Markdown receipts.
+This exercise checks the installed hook commands independently of desktop hook
+trust. Regression tests also cover rollback on a pending-file conflict, archived
+replay, preservation of active and running rows, and cross-archive quota lookup.

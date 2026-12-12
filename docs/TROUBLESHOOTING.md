@@ -36,3 +36,13 @@ completion boundary and receipt-preservation rules.
 Include the plugin version, Python version, Codex version, operating system, the command or event name, and a synthetic reproduction. Include status labels, not private report bodies.
 
 Do not post transcripts, account tokens, native databases, Task IDs, private paths, or project names. See [SECURITY.md](../SECURITY.md). Reporting failures are designed to leave normal agent work running.
+
+### Automatic report capacity in 0.7.5
+
+At 10,000 active turns, the next new turn moves up to 1,000 oldest completed
+reports to `archived_turns` in the same private timing database. This happens
+in the start transaction. Report files stay in place. The recent list uses
+the active index, while duplicate detection and previous-turn quota lookup
+include the archive. Active turns and pending reconciliations are skipped.
+If none qualify, reporting can still fail. The archive grows on disk.
+The separate quota snapshot limit is unchanged.

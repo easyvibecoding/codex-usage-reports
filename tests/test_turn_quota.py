@@ -48,6 +48,14 @@ class TurnQuotaTest(unittest.TestCase):
             result = quota.observe(self.root, key)
         return result, reader
 
+    def test_archived_previous_turn_still_supplies_quota_baseline(self):
+        self.observe(self.add(1), source())
+        with closing(sqlite3.connect(self.root / "auto-reports/timing.sqlite3")) as db, db:
+            db.execute("CREATE TABLE archived_turns AS SELECT * FROM turns")
+            db.execute("DELETE FROM turns")
+        result, _ = self.observe(self.add(2), source(20.25, at=1100))
+        self.assertEqual(result["rows"][0]["delta_pp"], -0.25)
+
     def test_observe_closes_connections_after_capture_and_unknown_turn(self):
         existing = self.add(1)
         original_connect = sqlite3.connect

@@ -161,6 +161,45 @@ def _connect(root: Path) -> sqlite3.Connection:
     return connection
 
 
+def _reserve_timing_space(connection: sqlite3.Connection, key: str) -> bool:
+    """Under BEGIN IMMEDIATE, preserve completed turns and reject archived replays."""
+    if connection.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='archived_turns'"
+    ).fetchone() and connection.execute(
+        "SELECT 1 FROM archived_turns WHERE key=?", (key,)
+    ).fetchone():
+        return False
+    if connection.execute("SELECT count(*) FROM turns").fetchone()[0] < MAX_ROWS:
+        return True
+    # Older databases may never have scheduled a reconciliation.
+    pending = ""
+    if connection.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='reconciliations'"
+    ).fetchone():
+        pending = ("AND NOT EXISTS (SELECT 1 FROM reconciliations r WHERE r.key=t.key "
+                   "AND r.state IN ('queued','running')) ")
+    keys = connection.execute(
+        "SELECT t.key FROM turns t WHERE t.state='reported' "
+        "AND t.report IN (t.key || '.md', t.key || '.reconciled.md') "
+        + pending + "ORDER BY t.started,t.key LIMIT 1000"
+    ).fetchall()
+    if not keys:
+        raise ValueError("no completed reports available to archive")
+    connection.execute(
+        "CREATE TABLE IF NOT EXISTS archived_turns ("
+        "key TEXT PRIMARY KEY, session_hash TEXT NOT NULL, turn_hash TEXT NOT NULL, "
+        "started REAL NOT NULL, monotonic REAL NOT NULL, baseline TEXT NOT NULL, "
+        "state TEXT NOT NULL CHECK(state='reported'), elapsed REAL, report TEXT)"
+    )
+    connection.execute(
+        "CREATE INDEX IF NOT EXISTS archived_session_time "
+        "ON archived_turns(session_hash,started,key)"
+    )
+    connection.executemany("INSERT INTO archived_turns SELECT * FROM turns WHERE key=?", keys)
+    connection.executemany("DELETE FROM turns WHERE key=?", keys)
+    return True
+
+
 def _model(value: Any) -> str | None:
     return (
         value
@@ -1134,8 +1173,8 @@ def handle(
             if event in START_EVENTS or event == "SubagentStart":
                 footer = None
                 if row is None:
-                    if connection.execute("SELECT count(*) FROM turns").fetchone()[0] >= MAX_ROWS:
-                        raise ValueError("auto-report timing index is full")
+                    if not _reserve_timing_space(connection, key):
+                        return None
                     connection.execute(
                         "INSERT INTO turns VALUES (?,?,?,?,?,?,'started',NULL,NULL)",
                         (
